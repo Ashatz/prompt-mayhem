@@ -1,0 +1,220 @@
+interfaces:
+  prompt_mayhem:
+    name: Prompt Mayhem
+    description: Chaotic AI image prompt party game
+
+services:
+  # Repositories
+  game_service:
+    module_path: app.repos.game
+    class_name: GameSqliteRepository
+  player_service:
+    module_path: app.repos.player
+    class_name: PlayerSqliteRepository
+  submission_service:
+    module_path: app.repos.submission
+    class_name: SubmissionSqliteRepository
+  vote_service:
+    module_path: app.repos.vote
+    class_name: VoteSqliteRepository
+
+  # AI Utilities
+  image_service:
+    module_path: app.utils.openai_image
+    class_name: OpenAIImageGenerator
+  moderation_service:
+    module_path: app.utils.openai_moderation
+    class_name: OpenAIModerator
+
+  # Game Events
+  create_game_event:
+    module_path: app.events.game
+    class_name: CreateGame
+  start_round_event:
+    module_path: app.events.game
+    class_name: StartRound
+  end_round_event:
+    module_path: app.events.game
+    class_name: EndRound
+  end_game_event:
+    module_path: app.events.game
+    class_name: EndGame
+
+  # Player Events
+  register_player_event:
+    module_path: app.events.player
+    class_name: RegisterPlayer
+  join_game_event:
+    module_path: app.events.player
+    class_name: JoinGame
+  generate_guest_name_event:
+    module_path: app.events.player
+    class_name: GenerateGuestName
+
+  # Prompt Events
+  submit_prompt_event:
+    module_path: app.events.prompt
+    class_name: SubmitPrompt
+  detect_originality_event:
+    module_path: app.events.prompt
+    class_name: DetectOriginality
+
+  # Image Events
+  moderate_prompt_event:
+    module_path: app.events.image
+    class_name: ModeratePrompt
+  generate_image_event:
+    module_path: app.events.image
+    class_name: GenerateImage
+
+  # Lobby Events
+  get_session_players_event:
+    module_path: app.events.lobby
+    class_name: GetSessionPlayers
+
+  # Vote Events
+  cast_vote_event:
+    module_path: app.events.vote
+    class_name: CastVote
+  calculate_scores_event:
+    module_path: app.events.vote
+    class_name: CalculateScores
+
+errors:
+  COMMAND_PARAMETER_REQUIRED:
+    name: Required Parameter Missing
+    message:
+      - lang: en_US
+        text: 'Required parameters missing for {command}'
+  GAME_NOT_FOUND:
+    name: Game Not Found
+    message:
+      - lang: en_US
+        text: 'Game session not found'
+  GAME_FULL:
+    name: Game Full
+    message:
+      - lang: en_US
+        text: 'Game session is full (max {} players)'
+  PLAYER_NOT_FOUND:
+    name: Player Not Found
+    message:
+      - lang: en_US
+        text: 'Player not found'
+  ROUND_NOT_ACTIVE:
+    name: Round Not Active
+    message:
+      - lang: en_US
+        text: 'Round is not currently active'
+  INVALID_PROMPT:
+    name: Invalid Prompt
+    message:
+      - lang: en_US
+        text: 'Prompt cannot be empty'
+  PROMPT_FLAGGED:
+    name: Prompt Flagged
+    message:
+      - lang: en_US
+        text: 'Prompt was flagged by content moderation'
+  SELF_VOTE_NOT_ALLOWED:
+    name: Self Vote Not Allowed
+    message:
+      - lang: en_US
+        text: 'You cannot vote for your own submission'
+  ALREADY_VOTED:
+    name: Already Voted
+    message:
+      - lang: en_US
+        text: 'You have already voted in this round'
+
+features:
+  game:
+    create:
+      name: Create Game
+      description: Create a new game session
+      commands:
+        - service_id: create_game_event
+          name: Create a new game session
+    start_round:
+      name: Start Round
+      description: Start a new round with a random theme
+      commands:
+        - service_id: start_round_event
+          name: Start a new round
+    end_round:
+      name: End Round
+      description: End the current round
+      commands:
+        - service_id: end_round_event
+          name: End the round
+    end:
+      name: End Game
+      description: End the game session
+      commands:
+        - service_id: end_game_event
+          name: End the game
+  player:
+    register:
+      name: Register Player
+      description: Register a new saved player
+      commands:
+        - service_id: register_player_event
+          name: Register a player
+    join:
+      name: Join Game
+      description: Join an existing game session
+      commands:
+        - service_id: join_game_event
+          name: Join the game
+    guest_name:
+      name: Generate Guest Name
+      description: Generate a random funny guest name
+      commands:
+        - service_id: generate_guest_name_event
+          name: Generate a guest name
+  lobby:
+    get_players:
+      name: Get Session Players
+      description: Get all players in a game session
+      commands:
+        - service_id: get_session_players_event
+          name: Get session players
+  prompt:
+    submit:
+      name: Submit Prompt
+      description: Submit a prompt for the round
+      commands:
+        - service_id: submit_prompt_event
+          name: Submit the prompt
+    detect_originality:
+      name: Detect Originality
+      description: Check prompt originality
+      commands:
+        - service_id: detect_originality_event
+          name: Detect originality
+  image:
+    moderate:
+      name: Moderate Prompt
+      description: Check prompt safety before generation
+      commands:
+        - service_id: moderate_prompt_event
+          name: Moderate the prompt
+    generate:
+      name: Generate Image
+      description: Generate an AI image from a prompt
+      commands:
+        - service_id: generate_image_event
+          name: Generate the image
+  vote:
+    cast:
+      name: Cast Vote
+      description: Vote for a submission
+      commands:
+        - service_id: cast_vote_event
+          name: Cast the vote
+    scores:
+      name: Calculate Scores
+      description: Calculate round scores
+      commands:
+        - service_id: calculate_scores_event
+          name: Calculate scores

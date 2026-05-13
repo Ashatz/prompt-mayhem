@@ -1,0 +1,1 @@
+'''Prompt Mayhem – Mappers Package'''

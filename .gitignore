@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Prompt Mayhem – runtime data
+app/data/
+app/images/

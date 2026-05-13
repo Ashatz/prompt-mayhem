@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-mayhem"
+version = "0.1.0a1"
+description = "Chaotic AI image prompt party game built with Tiferet + Streamlit"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "tiferet-streamlit>=0.1.0a1",
+    "openai>=1.80.0",
+    "thefuzz>=0.22.0",
+    "python-Levenshtein>=0.26.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["app"]
